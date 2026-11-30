@@ -116,6 +116,7 @@ alias icat="timg -p kitty"
 
 # Stop using docker
 abbr -a docker podman
+alias dive='dive --source podman'
 
 # translate functions
 function trs -a source -a target -d "Translate something"
