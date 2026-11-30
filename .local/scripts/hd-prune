@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-# Free disk space: prune podman, docker, mise, uv, rustup, npm, then offer to clean large cargo targets
-# Usage: hd-prune [threshold-gb] (default: 1)
+# Free disk space: prune podman, docker, mise, uv, rustup, npm, then offer to clean large cargo, npm and zig build dirs
+# Usage: hd-prune [threshold-gb] (default: 0.5)
 
-threshold=$((${1:-1} * 1024 * 1024 * 1024))
+threshold=$(numfmt --from=iec "${1:-0.5}G") || exit 1
 
 has() { command -v "$1" >/dev/null; }
 
@@ -12,23 +12,35 @@ df -h /
 has podman && podman system prune -af
 has docker && docker system prune -af
 has mise && mise prune -y
-has uv && uv cache prune
+has uv && uv cache clean
 has npm && npm cache clean --force
+has go && go clean -cache
 
 if has rustup; then
   default=$(rustup default | cut -d' ' -f1)
   rustup toolchain list | cut -d' ' -f1 | grep -vx "$default" | xargs -r rustup toolchain uninstall
 fi
 
-if has fd && has cargo; then
-  fd --hidden --no-ignore --prune --type d '^target$' ~/repos | while read -r target; do
-    repo=${target%/target/}
-    [ -f "$repo/Cargo.toml" ] || continue
-    size=$(du -sb "$target" | cut -f1)
+if has fd; then
+  fd --hidden --no-ignore --case-sensitive --prune --type d '^(target|node_modules|\.zig-cache|zig-out)$' ~/repos | while read -r dir; do
+    dir=${dir%/}
+    repo=${dir%/*}
+    case ${dir##*/} in
+      target) manifest=Cargo.toml ;;
+      node_modules) manifest=package.json ;;
+      *) manifest=build.zig ;;
+    esac
+    [ -f "$repo/$manifest" ] || continue
+    size=$(du -sb "$dir" | cut -f1)
     ((size > threshold)) || continue
-    read -rp "Clean $repo ($(numfmt --to=iec "$size"))? [y/N] " answer </dev/tty
-    [ "$answer" = y ] && cargo clean --manifest-path "$repo/Cargo.toml"
+    read -rp "Remove $dir ($(numfmt --to=iec "$size"))? [y/N] " answer </dev/tty
+    [ "$answer" = y ] && rm -rf "$dir"
   done
+fi
+
+if has apt; then
+  read -rp "Run sudo apt clean ($(du -sh /var/cache/apt 2>/dev/null | cut -f1))? [y/N] " answer
+  [ "$answer" = y ] && sudo apt clean
 fi
 
 df -h /
