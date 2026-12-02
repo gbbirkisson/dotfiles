@@ -3,7 +3,7 @@
 
   vars:
     # renovate: datasource=github-releases depName=age packageName=FiloSottile/age
-    version: v1.3.2
+    version: v1.4.0
 
   tasks:
     - name: Create local bin path
