@@ -1,0 +1,27 @@
+---
+- hosts: "{{ host }}"
+
+  vars:
+    # renovate: datasource=github-releases depName=scc packageName=boyter/scc
+    version: v4.1.0
+
+  tasks:
+    - name: Create local bin path
+      ansible.builtin.file:
+        path: ~/.local/bin
+        state: directory
+
+    - name: Check if scc is installed
+      shell: "scc --version | grep {{ version[1:] }}"
+      changed_when: false
+      failed_when: scc_installed.rc not in [0,1]
+      register: scc_installed
+
+    - name: Install scc
+      when: scc_installed.rc not in [ 0 ]
+      unarchive:
+        remote_src: yes
+        src: "https://github.com/boyter/scc/releases/download/{{ version }}/scc_Linux_x86_64.tar.gz"
+        dest: ~/.local/bin
+        extra_opts:
+          - scc

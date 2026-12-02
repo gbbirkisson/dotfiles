@@ -7,5 +7,6 @@
 - import_playbook: base/cargo.yml
 - import_playbook: base/nvim.yml
 - import_playbook: base/lazygit.yml
+- import_playbook: base/scc.yml
 - import_playbook: base/gh.yml
 - import_playbook: base/gh-dash.yml
