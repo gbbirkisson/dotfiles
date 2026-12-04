@@ -30,7 +30,7 @@ github:xd009642/tarpaulin       0.37.6
 pipx:podman-compose 1.6.0
 
 # renovate: datasource=pypi depName=huggingface_hub
-pipx:huggingface_hub 2.5.0
+pipx:huggingface_hub 2.6.0
 
 # renovate: datasource=npm depName=@earendil-works/pi-coding-agent
 npm:@earendil-works/pi-coding-agent 1.7.0
