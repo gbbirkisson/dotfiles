@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# Approximate breadth first: shallow levels first, then the rest in one pass.
+
+set -uo pipefail
+
+FD=(fd --type d --follow --no-ignore --color never --strip-cwd-prefix --format '{}'
+  --exclude '/snap*'
+  --exclude '/go*'
+  --exclude 'node_modules*'
+  --exclude '__pycache__'
+  --exclude '**/Android/*'
+  --exclude '**/target/wasm32*'
+  --exclude '**/target/x86_64*'
+  --exclude '**/target/debug/*'
+  --exclude '**/target/release/*')
+
+for depth in 1 2 3 4; do
+  "${FD[@]}" --exact-depth "$depth" 2>/dev/null
+done
+"${FD[@]}" --min-depth 5 2>/dev/null
