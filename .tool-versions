@@ -33,4 +33,4 @@ pipx:podman-compose 1.6.0
 pipx:huggingface_hub 2.6.0
 
 # renovate: datasource=npm depName=@earendil-works/pi-coding-agent
-npm:@earendil-works/pi-coding-agent 1.9.0
+npm:@earendil-works/pi-coding-agent 1.10.0
