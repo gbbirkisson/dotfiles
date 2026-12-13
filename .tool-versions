@@ -20,7 +20,7 @@ github:pythops/bluetui          0.8.3
 github:sharkdp/bat              0.27.0
 github:sharkdp/fd               10.5.2
 github:sharkdp/hyperfine        2.0.0
-github:starship/starship        1.27.0
+github:starship/starship        1.28.0
 github:trunk-rs/trunk           0.22.2
 github:watchexec/watchexec      2.8.0
 github:weihanglo/sfz            0.7.1
