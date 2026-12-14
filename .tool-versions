@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=gcloud packageName=gcr.io/google.com/cloudsdktool/google-cloud-cli
-gcloud              594.0.1
+gcloud              595.0.0
 helm                4.3.3
 kubectl             1.37.4
 uv                  0.13.15
