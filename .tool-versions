@@ -8,7 +8,7 @@ nodejs              26.15.1
 github:BurntSushi/ripgrep       16.0.0
 github:ClementTsang/bottom      0.15.0
 github:bootandy/dust            1.2.8
-github:casey/just               1.59.0
+github:casey/just               1.60.0
 github:dandavison/delta         0.25.0
 github:ducaale/xh               0.26.3
 github:est31/cargo-udeps        0.1.61
