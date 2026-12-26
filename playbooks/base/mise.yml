@@ -3,7 +3,7 @@
 
   vars:
     # renovate: datasource=github-releases depName=mise packageName=jdx/mise
-    version: v2026.12.14
+    version: v2026.12.19
 
   tasks:
     - name: Create local bin path
