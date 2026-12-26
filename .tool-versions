@@ -6,7 +6,7 @@ uv                  0.14.0
 nodejs              26.15.1
 
 github:BurntSushi/ripgrep       16.0.0
-github:ClementTsang/bottom      0.15.0
+github:ClementTsang/bottom      0.16.1
 github:bootandy/dust            1.2.8
 github:casey/just               1.60.0
 github:dandavison/delta         0.25.0
