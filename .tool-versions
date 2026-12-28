@@ -22,7 +22,7 @@ github:sharkdp/fd               10.5.2
 github:sharkdp/hyperfine        2.0.0
 github:starship/starship        1.28.1
 github:trunk-rs/trunk           0.22.3
-github:watchexec/watchexec      2.9.1
+github:watchexec/watchexec      2.10.0
 github:weihanglo/sfz            0.7.1
 github:xd009642/tarpaulin       0.39.0
 
