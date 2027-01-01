@@ -3,7 +3,7 @@
 
   vars:
     # renovate: datasource=github-releases depName=curlie packageName=rs/curlie
-    version: v1.8.2
+    version: v1.9.0
 
   tasks:
     - name: Create local bin path
